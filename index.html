@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向研究者的密码学新闻、论文、标准与产业报告阅读索引。">
+  <title>密码学动态 | 研究者的阅读索引</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+<style>nav a[href="#review"], #review-view { display:none !important }</style></head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#reading" aria-label="密码学动态首页">
+        <span class="brand-mark" aria-hidden="true">密</span>
+        <span>密码学动态</span>
+      </a>
+      <nav class="primary-nav" aria-label="主要导航">
+        <a href="#reading" data-nav="reading" aria-current="page">公开阅读</a>
+        <a href="#review" data-nav="review">审核与发布</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="reading-view">
+      <div class="shell">
+        <section class="intro" aria-labelledby="reading-title">
+          <div>
+            <p class="section-label">研究者的公开资料索引</p>
+            <h1 id="reading-title">密码学动态</h1>
+            <p class="intro-description">跟踪研究、标准与工程实践。每条内容都保留原始来源，便于核对与继续阅读。</p>
+          </div>
+          <p class="collection-status"><span class="status-mark" aria-hidden="true"></span><span id="data-status">正在读取公开内容</span></p>
+        </section>
+
+        <section id="featured" class="featured" aria-labelledby="featured-title" hidden></section>
+
+        <section class="events-section" aria-labelledby="events-title">
+          <div class="section-heading"><div><p class="section-label">人工确认的专题</p><h2 id="events-title">事件专题</h2></div></div>
+          <p class="events-intro">按事件查看各来源及其时间线，回到原文核对细节。</p>
+          <div id="events-list" aria-live="polite" aria-busy="true">正在读取事件专题。</div>
+        </section>
+
+        <section class="feed" id="feed" aria-labelledby="feed-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">按你的研究方向浏览</p>
+              <h2 id="feed-title" tabindex="-1">阅读索引</h2>
+            </div>
+            <button class="text-button" id="clear-filters" type="button" hidden>清除筛选</button>
+          </div>
+
+          <div class="controls" role="group" aria-label="搜索与筛选">
+            <div class="search-field">
+              <label for="search">搜索公开内容</label>
+              <div class="search-input-wrap">
+                <input id="search" type="search" placeholder="标题、摘要、来源或主题" autocomplete="off">
+                <kbd title="快捷键斜杠">/</kbd>
+              </div>
+            </div>
+            <fieldset class="filter-group">
+              <legend>内容类型</legend>
+              <div class="filters" id="type-filters"></div>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend>主题</legend>
+              <div class="filters" id="topic-filters"></div>
+            </fieldset>
+          </div>
+
+          <div class="results-line">
+            <p id="result-count" role="status" aria-live="polite" aria-atomic="true">正在加载</p>
+            <p>按原文日期倒序</p>
+          </div>
+          <div id="articles" class="article-list" aria-busy="true">
+            <div class="loading-state" role="status">
+              <span class="loading-line"></span>
+              <span class="loading-line loading-line-short"></span>
+              <span class="loading-line"></span>
+              <span class="sr-only">正在加载公开内容</span>
+            </div>
+          </div>
+          <div id="empty" class="empty" hidden></div>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+          <div>
+            <p class="section-label">来源与修订</p>
+            <h2 id="about-title">阅读摘要，也核对原文。</h2>
+          </div>
+          <div class="about-copy">
+            <p>本站摘要转述公开来源的主张，不代表独立复现或同行评审。原文标题、发布日期和可用链接保留在详情中；后续更正会写入该条修订记录。</p>
+            <p>这是公开阅读快照，本机审核发布后的更新暂不会自动同步。资料由人工整理，并非实时更新。X 链接可能需要登录。审核中的候选与草稿不会出现在公开阅读页。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="detail-view" class="shell detail-view" aria-label="动态详情" hidden>
+      <a class="back-link" href="#reading">← 返回阅读索引</a>
+      <div id="article-detail"></div>
+    </section>
+
+    <section id="event-view" class="shell detail-view" aria-label="事件详情" hidden>
+      <a class="back-link" href="#reading">← 返回阅读索引</a>
+      <div id="event-detail"></div>
+    </section>
+
+    <section id="review-view" class="shell review-view" aria-labelledby="review-title" hidden>
+      <div class="review-heading">
+        <div>
+          <p class="section-label">人工审核工作区</p>
+          <h1 id="review-title">审核与发布</h1>
+          <p>候选资料与待发布草稿仅在这里显示。每次发布都需要审核人点击并再次确认。</p>
+        </div>
+        <button class="secondary-button" id="retry-review" type="button">重新读取</button>
+      </div>
+      <form id="review-auth" class="review-auth">
+        <div>
+          <label for="review-token">审核令牌</label>
+          <p>从本地服务启动时的终端获取，仅保存在当前页面内存中。</p>
+        </div>
+        <div class="review-auth-controls">
+          <input id="review-token" type="password" autocomplete="off" required>
+          <button class="secondary-button" type="submit">连接审核服务</button>
+        </div>
+      </form>
+      <div id="api-status" class="api-status" role="status" aria-live="polite">请输入审核令牌后连接本地服务</div>
+      <div id="health-details" class="health-details" hidden></div>
+      <p id="publish-status" class="publish-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <section id="draft-editor" class="draft-editor" aria-labelledby="editor-title" hidden>
+        <h2 id="editor-title">编辑草稿</h2>
+        <p id="editor-item"></p>
+        <div id="original-status" role="status" aria-live="polite"></div>
+        <div id="original-content" hidden><p id="original-source"></p><pre id="original-text"></pre></div>
+        <form id="draft-form">
+          <label>标题 <input name="title" required></label>
+          <label>摘要 <textarea name="summary" rows="5" required></textarea></label>
+          <label>分类 <input name="category" required></label>
+          <label>来源 <input name="source" required></label>
+          <label>日期 <input name="date" placeholder="例如 2026-01-01" required></label>
+          <p>保存只会更新私有草稿，不会发布。</p>
+          <button class="primary-button" type="submit">保存草稿（不发布）</button>
+          <p id="draft-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="draft-editor" aria-labelledby="revision-title">
+        <h2 id="revision-title">修订已发布文章</h2>
+        <p>读取当前公开版本，编辑并填写修订说明；审核确认前不会更新。未保存的编辑仅保存在本页面。</p>
+        <button id="load-published" class="secondary-button" type="button">读取可修订文章</button>
+        <p id="revision-status" role="status" aria-live="polite"></p>
+        <form id="revision-form" hidden>
+          <label>选择文章 <select id="revision-select" required></select></label>
+          <label>标题 <input name="title" required></label>
+          <label>摘要 <textarea name="summary" rows="5" required></textarea></label>
+          <label>分类 <input name="category" required></label>
+          <label>来源 <input name="source" required></label>
+          <label>日期 <input name="date" required></label>
+          <label>修订说明 <textarea name="note" rows="3" required></textarea></label>
+          <button class="primary-button" type="submit">预览并审核修订</button>
+        </form>
+      </section>
+      <div class="review-sections">
+        <section class="review-section" aria-labelledby="candidates-title">
+          <div class="review-section-heading">
+            <div>
+              <h2 id="candidates-title">候选资料</h2>
+              <p>等待人工判断，不会公开显示。</p>
+            </div>
+            <span id="candidate-count" class="review-count"></span>
+          </div>
+          <button id="candidate-scope" class="secondary-button candidate-scope" type="button" aria-pressed="false" hidden>查看历史及其他候选</button>
+          <p id="candidate-scope-note" class="candidate-scope-note"></p>
+          <div id="candidates" class="review-list" aria-busy="false"></div>
+        </section>
+
+        <section class="review-section" aria-labelledby="drafts-title">
+          <div class="review-section-heading">
+            <div>
+              <h2 id="drafts-title">待发布草稿</h2>
+              <p>核对标题、摘要和来源后，方可发布。</p>
+            </div>
+            <span id="draft-count" class="review-count"></span>
+          </div>
+          <div id="drafts" class="review-list" aria-busy="false"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>密码学动态</span>
+      <span>为好奇心与严谨而编</span>
+    </div>
+  </footer>
+
+  <dialog id="revision-dialog" class="publish-dialog" aria-labelledby="revision-dialog-title">
+    <h2 id="revision-dialog-title">审核并确认更新</h2>
+    <p>请核对下列原内容、新内容及修订说明。确认后立即更新公开文章。</p>
+    <div id="revision-preview" class="publish-draft-preview"></div>
+    <p id="revision-error" class="publish-error" role="alert"></p>
+    <div class="dialog-actions"><button id="cancel-revision" class="secondary-button" type="button">取消</button><button id="confirm-revision" class="primary-button" type="button">确认更新</button></div>
+  </dialog>
+  <dialog id="publish-dialog" class="publish-dialog" aria-labelledby="publish-dialog-title" aria-describedby="publish-dialog-description">
+    <div class="dialog-rule" aria-hidden="true"></div>
+    <h2 id="publish-dialog-title">确认发布这条草稿？</h2>
+    <p id="publish-dialog-description">发布是对外公开操作。请确认你已人工核对标题、摘要、原始来源与修订说明。</p>
+    <div id="publish-draft-preview" class="publish-draft-preview"></div>
+    <p id="publish-error" class="publish-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="cancel-publish" class="secondary-button" type="button">取消</button>
+      <button id="confirm-publish" class="primary-button" type="button">确认发布</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "lattice-papers-2026-11-30",
+    "title": "2026年11月底格密码论文及评估",
+    "summary": "2026-11-30，Anthropic 公开四篇格密码论文和 Lean 形式化。作者帖链接了论文仓库和密码学事件审查组同日的初步评估；Peikert 与 Aaronson 的公开说明指向这些材料。Schneier 的同日评论在作者补记里转述报道，称结果针对 ML-KEM，且需要量子计算机。Cloudflare 于 12 月 1 日链接论文仓库并回应实用性。代价和是否构成实际威胁，以各页原文为准。",
+    "confirmed": true,
+    "items": [
+      {
+        "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+        "role": "论文与形式化",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+        "role": "作者公布",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://cirg.org/statements/1/",
+        "role": "独立评估",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://x.com/ChrisPeikert/status/2127543051232907656",
+        "role": "专家说明",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://scottaaronson.blog/?p=10405",
+        "role": "专家说明",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html",
+        "role": "同日评论",
+        "date": "2026-11-30"
+      },
+      {
+        "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+        "role": "次日回应",
+        "date": "2026-12-01"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-11-30",
+        "title": "Four papers on lattices: a Lean 4 formalization",
+        "summary": "该目录收录四篇格问题论文及 Lean 4 形式化。Anthropic 当天的公布帖、审查组声明和 Cloudflare 次日文章都链接了这个地址。仓库 README 写明结果是渐近的，算法对 ML-KEM 与 ML-DSA 的参数集不实用。",
+        "sources": [
+          {
+            "name": "Anthropic（GitHub，anthropics/formal-math）",
+            "role": "论文与形式化",
+            "date": "2026-11-30",
+            "title": "Four papers on lattices: a Lean 4 formalization",
+            "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "title": "Anthropic 公布四篇格密码理论论文",
+        "summary": "作者帖写当天公开一组格密码理论论文，并直接给出审查组声明和上述论文仓库两条链接。",
+        "sources": [
+          {
+            "name": "Anthropic（X，@AnthropicAI）",
+            "role": "作者公布",
+            "date": "2026-11-30",
+            "title": "Anthropic 公布四篇格密码理论论文",
+            "url": "https://x.com/AnthropicAI/status/2127538548119339339"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+        "summary": "声明日期为 2026-11-30，评估 Anthropic 分享的格密码结果，并链接论文仓库。脚注写明这项结果与“利用 OpenAI 对指数时间假说的否证、对结构化格的近期经典攻击”分开。",
+        "sources": [
+          {
+            "name": "Cryptography Incident Review Group",
+            "role": "独立评估",
+            "date": "2026-11-30",
+            "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+            "url": "https://cirg.org/statements/1/"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "title": "Chris Peikert 对 Anthropic 格密码论文的公开说明",
+        "summary": "帖文写 Anthropic 的格密码论文已经公开，并引用 Anthropic 当天的公布帖。",
+        "sources": [
+          {
+            "name": "Chris Peikert（X，@ChrisPeikert）",
+            "role": "专家说明",
+            "date": "2026-11-30",
+            "title": "Chris Peikert 对 Anthropic 格密码论文的公开说明",
+            "url": "https://x.com/ChrisPeikert/status/2127543051232907656"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "title": "Now It Can Be Told",
+        "summary": "2026-11-30 当晚的更新写 Anthropic 已放出论文，并链接论文仓库、审查组声明和 Peikert 的这条帖。",
+        "sources": [
+          {
+            "name": "Scott Aaronson，Shtetl-Optimized",
+            "role": "专家说明",
+            "date": "2026-11-30",
+            "title": "Now It Can Be Told",
+            "url": "https://scottaaronson.blog/?p=10405"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "title": "Will AI Break Cryptography This Week?",
+        "summary": "作者补记转述《卫报》的报道：Anthropic 有一项针对 ML-KEM 的密码分析结果，且攻击需要量子计算机。收入本专题的依据是这句补记。",
+        "sources": [
+          {
+            "name": "Bruce Schneier，Schneier on Security",
+            "role": "同日评论",
+            "date": "2026-11-30",
+            "title": "Will AI Break Cryptography This Week?",
+            "url": "https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Post-quantum cryptography is still safe",
+        "summary": "文章写 Anthropic 于 2026-11-30 发表四篇格密码论文及 Lean 形式化，并链接论文仓库。文中“尽快升级”另链到 4 月的后量子路线图；那篇路线图讨论的是更早的迁移时间表。",
+        "sources": [
+          {
+            "name": "Cloudflare Blog",
+            "role": "次日回应",
+            "date": "2026-12-01",
+            "title": "Post-quantum cryptography is still safe",
+            "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hawk-aes-2026-07",
+    "title": "2026年7月 HAWK 与减轮 AES 分析及 HAWK 撤回",
+    "summary": "2026-07-28，Anthropic 报告 HAWK 与减轮 AES 两项结果，并称不影响现有生产系统。Green 于次日链接该报告并分项评论。NIST 附加签名第三轮新闻页在 2026-07-29 的脚注中写，HAWK 团队在这次宣布后撤回算法，并链接了该报告。该页已发布日期仍是 2026-05-14 的候选名单。脚注记录的是 HAWK 撤回；AES 那一项写在 Anthropic 报告和 Green 的评论里。",
+    "confirmed": true,
+    "items": [
+      {
+        "url": "https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc",
+        "role": "候选状态更新",
+        "date": "2026-05-14"
+      },
+      {
+        "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+        "role": "作者公布",
+        "date": "2026-07-28"
+      },
+      {
+        "url": "https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/",
+        "role": "专家说明",
+        "date": "2026-07-29"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-05-14",
+        "title": "Nine Candidates Advance to the Third Round of the Additional Digital Signatures for the PQC Standardization Process",
+        "summary": "页面标注发布于 2026-05-14、更新于 2026-07-29。脚注写 HAWK 开发团队在 Anthropic 宣布其模型发现 HAWK 的数学弱点后撤回算法，并链接 Anthropic 7 月 28 日的报告。这则脚注记录的是 HAWK 撤回。",
+        "sources": [
+          {
+            "name": "NIST",
+            "role": "候选状态更新",
+            "date": "2026-05-14",
+            "title": "Nine Candidates Advance to the Third Round of the Additional Digital Signatures for the PQC Standardization Process",
+            "url": "https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc"
+          }
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "title": "Discovering cryptographic weaknesses with Claude",
+        "summary": "页面发布日期为 2026-07-28。正文写第一项削弱 HAWK，第二项针对减轮 AES，并称目前不影响现有生产系统。Green 的评论和 NIST 的脚注都链接了此页。",
+        "sources": [
+          {
+            "name": "Anthropic",
+            "role": "作者公布",
+            "date": "2026-07-28",
+            "title": "Discovering cryptographic weaknesses with Claude",
+            "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+          }
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "title": "Some thoughts about Anthropic’s new cryptanalysis results",
+        "summary": "开篇写前一天 Anthropic 公布两项结果，一项针对 HAWK，一项针对减轮 AES，并链接 Anthropic 的上述报告。",
+        "sources": [
+          {
+            "name": "Matthew Green，A Few Thoughts on Cryptographic Engineering",
+            "role": "专家说明",
+            "date": "2026-07-29",
+            "title": "Some thoughts about Anthropic’s new cryptanalysis results",
+            "url": "https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/"
+          }
+        ]
+      }
+    ]
+  }
+]

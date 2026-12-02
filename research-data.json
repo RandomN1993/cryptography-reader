@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Post-quantum cryptography is still safe",
+    "summary": "Cloudflare 在文中回应 Anthropic 于 2026-11-30 公开的四篇格密码论文。文章称，新量子算法针对 ML-KEM 所依据的 Module-LWE，以及 ML-DSA 所依据的 Module-LWE 与 Module-SIS，在已部署参数上仍不实用：直接实现需要至少数十亿逻辑量子比特；按论文估计，攻击 ML-DSA 的复杂度是 2 的 x 次方、x 大于一千，较小 ML-DSA 实例的目标安全水平是 2 的 128 次方。提高 ML-KEM 与 ML-DSA 的安全等级时，这个攻击是指数的，而且比已知最好的经典攻击慢几个数量级。文中写明，截至该文发表当日，抵达 Cloudflare 的人类流量中有 73% 已使用后量子加密。文章链接了 4 月的后量子路线图并表示继续尽快升级；2029 年完成含认证的后量子安全是那篇路线图的目标，不在本页正文。",
+    "source": "Cloudflare Blog",
+    "date": "2026-12-01",
+    "category": "后量子",
+    "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+  },
+  {
+    "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+    "summary": "密码学事件审查组（CIRG）写道，Anthropic 于 2026-11-16 向部分成员分享了格密码结果，小组于 2026-11-30 发表初步评估。最主要的主张是一个针对某些模格问题（包括部分 Ring-LWE 与 Module-LWE）的量子拟多项式时间算法。小组认为，把它用到现行 NIST 结构化格标准 ML-KEM 与 ML-DSA 上时，计算量仍远超此前已知的最好攻击，规模是“星系级”的，而且需要大规模量子计算。文中举例说，即便 2 的 1000 次方次量子运算，在对攻击者有利的假设下，也远低于对 ML-KEM-512 与 ML-DSA-44 的代价；脚注说明该代价是在用 AI 模型帮助优化后作出的估计，2 的 1000 次方是举例。脚注还把这项结果与“利用 OpenAI 对指数时间假说的否证、对结构化格的近期经典且略低于指数时间的攻击”分开，那篇经典攻击论文本次没有打开。小组建议继续迁移到后量子密码，部署时尽量取应用能承受的最高安全等级，并采用不同数学基础的混合方案和可快速替换的敏捷设计。同一声明还说，Anthropic 称没有改进对主流格系统的经典攻击，也没有改进对无结构格的量子攻击，另外几项结果加强了无结构格密码的理论基础。",
+    "source": "Cryptography Incident Review Group",
+    "date": "2026-11-30",
+    "category": "后量子",
+    "url": "https://cirg.org/statements/1/"
+  },
+  {
+    "title": "Anthropic 公布四篇格密码理论论文",
+    "summary": "Anthropic 官方账号发帖称，当天公开一组格密码理论论文，结果由未发布的 Claude 模型得到，并已把草稿交给外部密码学家和美国政府。帖文说，其中一篇给出的量子算法在渐近意义上比先前方法更快地求解 ML-KEM 与 ML-DSA 背后的部分数学问题，但只在远大于实际使用的密钥规模上如此；对真实密钥规模，该方法仍显著慢于已有方法，公司测试后认为它不能扩展成对广泛部署方案的实际威胁。帖文同时写明，结果降低了他们对结构化格的长期信心，另外三篇则提高了对无结构格的信心，并建议继续采用混合与可切换的后量子迁移。帖文把审查组声明放在链接中；该链接与同日的 CIRG 声明一致，短链本身本次没有单独解析。",
+    "source": "Anthropic（X，@AnthropicAI）",
+    "date": "2026-11-30",
+    "category": "AI安全",
+    "url": "https://x.com/AnthropicAI/status/2127538548119339339"
+  },
+  {
+    "title": "Four papers on lattices: a Lean 4 formalization",
+    "summary": "Anthropic 的公开仓库 lattices 目录收录四篇格问题论文及 Lean 4 形式化。页面显示该目录的提交说明为“Add lattices: four papers and their Lean formalization”，时间为 2026-11-30。README 写明结果由内部研究用 Claude 模型发现，形式化由 AI 模型写成，并声明这是研究产物、不维护、不接受贡献。四篇题目依次是模格与整数格上的星系级拟多项式量子算法、近似搜索 SVP 到 SIS/SIVP 以及量子情形下到 LWE/GapSVP 的归约、对偶攻击的逆命题与小噪声下 SIVP 和 LWE 的量子等价，以及经典情形下、在 Õ(n) 以内由 GapSVP 构造公钥加密，即自适应归约到维数 kn、指数模数的判定 LWE。README 明确写：结果是渐近的，算法对 ML-KEM 与 ML-DSA 的参数集不实用。主定理共 132 条，另有 190 条中间定理、注记和更细形式；读者仍需自行判断 Lean 陈述是否与论文正文一致。本次没有复现其 Lean 构建，形式化未独立复核。",
+    "source": "Anthropic（GitHub，anthropics/formal-math）",
+    "date": "2026-11-30",
+    "category": "后量子",
+    "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+  },
+  {
+    "title": "Chris Peikert 对 Anthropic 格密码论文的公开说明",
+    "summary": "密歇根大学格密码学者 Chris Peikert 在 X 上连续说明 Anthropic 当天公开的论文。他写道，作为头条的那项量子攻击并不适用于全部格密码，而是针对 ML-KEM、ML-DSA 和全同态加密所用的一类带代数结构的模格；Anthropic 称没有推进对 FrodoKEM 这类无结构格方案的攻击，并加强了无结构格的理论基础。对结构度数 n，攻击是拟多项式的，但对模秩 k 比指数更差。这点重要，因为 ML-KEM 与 ML-DSA 把 n 固定在 256，靠略微增大 k 来提高安全等级。他就具体代价写道，在对攻击者很有利、且只计算一个主要子程序的假设下，代价仍远超过 2 的 1000 次方次量子运算，高于此前已知攻击；代价高的一个原因是攻击用高阶楔积和张量积把公钥格膨胀到无法写下单个向量的维度。他称渐近意义与具体代价之间的差距目前仍然很大。",
+    "source": "Chris Peikert（X，@ChrisPeikert）",
+    "date": "2026-11-30",
+    "category": "后量子",
+    "url": "https://x.com/ChrisPeikert/status/2127543051232907656"
+  },
+  {
+    "title": "Now It Can Be Told",
+    "summary": "量子计算学者 Scott Aaronson 的博客在 2026-11-30 12:17 发表此文，当晚更新称 Anthropic 已放出论文。他根据公开材料写道：对固定秩，攻击随结构度数 n 呈拟多项式，同时又对秩 r 呈 poly(r) 的指数；因此对基于 RingLWE 与 ModuleLWE 的加密，影响强烈依赖于秩上的依赖能否被改进。他引评论区意见指出 NIST 的 ML-KEM-512 只用秩 2，此时不实用主要是因为常数是星系级的，并表示自己对“安全只靠常数因子”感到不安。文中同时说明，这不是对现有加密的即时危险，因为攻击需要量子计算机、常数极大，而且还有对秩的指数依赖；这些 ModuleLWE 系统即便在用，也似乎不是单独使用。当晚更新下面仍留着写于看到秩依赖之前的判断，作者标明该节里的相应内容已被当晚更新取代，阅读时应以更新为准。",
+    "source": "Scott Aaronson，Shtetl-Optimized",
+    "date": "2026-11-30",
+    "category": "后量子",
+    "url": "https://scottaaronson.blog/?p=10405"
+  },
+  {
+    "title": "Will AI Break Cryptography This Week?",
+    "summary": "Bruce Schneier 在结果公开前评论当时流传的“前沿模型做出密码分析突破”的传言，页面发布时间为 2026-11-30 17:45 UTC。他区分了可发表的密码分析结果和能破解实际通信的结果，并认为公钥算法比对称算法更容易成为超强数学研究技术的目标，其中较新的后量子格算法又比 1970 年代以来的 RSA 与 Diffie–Hellman 更容易成为研究对象。文末补记引用《卫报》的报道，称 Anthropic 的结果针对 NIST 后量子标准 ML-KEM，且攻击需要量子计算机。Schneier 接着写，目前只有玩具规模的量子计算机。他的结论是，无论对手是量子计算机、AI 还是人类，防御仍然是密码敏捷性，即系统要能换入新算法。该文写于论文公布过程之中，部分段落依据的是当时尚未由作者本人公开的消息。",
+    "source": "Bruce Schneier，Schneier on Security",
+    "date": "2026-11-30",
+    "category": "AI安全",
+    "url": "https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html"
+  },
+  {
+    "title": "ML-KEM’s Failure Probability is Tiny, Provably",
+    "summary": "PQShield 的 Damien Stehlé 在 IACR ePrint 2026/3104 证明：在（量子）随机谕示模型下、不另加计算假设时，与密钥对独立选取的每条消息，在 ML-KEM-512、768、1024 上的解密失败概率分别至多为 2 的 −138.93、−164.86、−174.96 次方；对应加密方案的 δ-正确性界比这些数再松 1 比特。这些界与 FIPS 203 中的启发式数值相差不超过 1 比特，并且是 ML-KEM-512 与 1024 上首个达到这一接近程度的证明。摘要页称数值事实在 Lean 4 中由内核检查，本次没有复现该构建。ePrint 记录为 2026-11-28 收到、2026-12-01 审核后公开；这里的 approved 是 ePrint 发布审核，不是期刊录用。PDF 文内日期是否为 2026-11-23，本次未能打开 PDF 复核。本条日期采用公开收录的收到日。",
+    "source": "IACR ePrint",
+    "date": "2026-11-28",
+    "category": "后量子",
+    "url": "https://eprint.iacr.org/2026/3104"
+  },
+  {
+    "title": "The post-quantum future of web privacy",
+    "summary": "Cloudflare 讨论 Privacy Pass 一类网页隐私协议在量子计算机出现后的处境。文章说明，这类令牌的隐私是无条件的，量子攻击者也不能把签发和兑换联系起来；但令牌的不可伪造性仍依赖 RSA 和椭圆曲线，量子攻击者将能伪造令牌、绕过限流等控制。文中以正在设计的 MOLE（Moderation Of unLinkable Endorsements，不可链接背书的审核）为例。已发表的盲签名 PoMFRIT（ePrint 2026/109）基于 VOLE-in-the-Head 和多变量签名 MAYO；文中说把 MAYO 换成不平衡油醋（UOV）可以把盲签名降到 4.3KB，并据此讨论后量子匿名凭证的一条路线。后量子替代方案的尺寸困难以 ML-DSA-44 签名 2420 字节、ECDSA P-256 签名 64 字节为例；文中又把后量子匿名凭证的核心困难写成参数选择要与协议设计分开。这是方案讨论，不是已完成的全网部署公告。",
+    "source": "Cloudflare Blog",
+    "date": "2026-11-06",
+    "category": "隐私",
+    "url": "https://blog.cloudflare.com/vole-mole/"
+  },
+  {
+    "title": "Post-Quantum Questions to Ask Your Vendors",
+    "summary": "CISA 页面的发布日期为 2026-11-05。CISA、澳大利亚信号局下属澳大利亚网络安全中心（ASD ACSC）与美国国家安全局（NSA）联合发布指南和一份速查清单，供机构询问第三方是否理解量子风险、是否说清自己的密码实现，以及能否支持安全、划算且及时地迁到后量子密码。页面指出，许多机构依赖供应商提供托管服务、云和其他使用密码的产品，工控与物联网等难以及时更新的设备也需要供应商支持或更换，迁移进度因此取决于供应商准备情况。采购、续约等使用场景不在已打开的美国页正文，澳方联合 PDF 本次没有打开。CISA 页面把全文链到澳方出版物，本条链接是已打开的美国官方发布页，不是那份联合 PDF 本身。",
+    "source": "CISA（联合 NSA、ASD ACSC）",
+    "date": "2026-11-05",
+    "category": "后量子",
+    "url": "https://www.cisa.gov/resources-tools/resources/post-quantum-questions-ask-your-vendors"
+  },
+  {
+    "title": "NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards",
+    "summary": "NIST 于 2026-10-27 发布新闻，说明终稿 NISTIR 8547《向后量子密码标准过渡》已给出从量子脆弱算法迁到抗量子标准的路径；新闻页注明 2026-11-02 有过更新。文中回顾 2024 年 8 月已发布的后量子标准，并把国家安全备忘录第 10 号（National Security Memorandum 10）的 2035 年联邦迁移目标，与行政命令 14412 对联邦高价值资产和高影响系统的更早要求并列：密钥建立到 2030 年，数字签名到 2031 年。新闻强调“先收割、后解密”使长期敏感数据需要优先迁到 FIPS 203 的密钥建立标准，并说明 NIST 允许把传统算法与后量子算法混合使用。算法停用的逐条时间表在 NISTIR 8547 正文，本条摘要只采用这篇已打开的新闻稿。",
+    "source": "NIST",
+    "date": "2026-10-27",
+    "category": "后量子",
+    "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography"
+  },
+  {
+    "title": "Working with academic communities to build scientific understanding",
+    "summary": "OpenAI 于 2026-10-26 说明三项由内部模型得到、再交外部学者整理的结果，其中与密码学前提最相关的是计算机科学部分：模型在 2026-10-16 写出指数时间假说（ETH）的自然语言否证，OpenAI 于次日完成 Lean 形式化。ETH 是关于布尔可满足性难度的长期猜想，被大量条件困难性证明引用。页面称否证已由 Lean 检查，本次没有复现该 Lean 证明。外部核验由 Russell Impagliazzo、Ramamohan Paturi 与 Ryan Williams 带领；提出该假说的是 Impagliazzo、Paturi 和 Francis Zane，Williams 不是提出者。自然语言稿和 Lean 证明放到了 OpenAI 的公开 GitHub。该页没有声称这一结果攻破了 RSA、椭圆曲线或现行后量子标准。CIRG 在 2026-11-30 的脚注中把这项否证与后来对结构化格的经典、略低于指数时间的攻击分开；那篇攻击论文本次没有打开，这里不采用其代价或参数。另外两项分别关于局部光滑与 Kakeya 猜想，以及四维量子场论的存在性，不在本条展开。",
+    "source": "OpenAI",
+    "date": "2026-10-26",
+    "category": "AI安全",
+    "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/"
+  },
+  {
+    "title": "Claude reveals ECDSA curve origins",
+    "summary": "Anthropic 于 2026-10-16 发文，称内部研究模型在半小时内找出 NIST P-192、P-224、P-256、P-384、P-521 以及若干 ANSI X9.62 曲线种子的生成方式：它们不是某句口令的哈希，而是 C 库 lrand48 伪随机数发生器的输出，种子为 Unix 时间戳。素数域曲线对应 1997 年 5 月至 1998 年 4 月的时间戳；部分基点可追溯到 FreeLIP 的随机数发生器。作者明确写这不是新的攻击或曲线弱点，反而使“种子被故意留下后门”更不可信，因为生成过程简单且可以复现。文中也列出未解部分：B-163 的种子未能恢复，P-224、P-256、P-384、P-521 的基点生成方式仍不清楚，同一轮里还有若干看起来合格的候选曲线被跳过，原因未知。页面给出了可复现种子的代码。页面于 2026-10-23 有过更新，更新差异本次没有比对。",
+    "source": "Anthropic",
+    "date": "2026-10-16",
+    "category": "密码学",
+    "url": "https://www.anthropic.com/research/ecdsa-curve-origins"
+  },
+  {
+    "title": "国家密码管理局公告（第57号）",
+    "summary": "国家密码管理局公布《国家密码管理局政府信息公开办法》。网页发布日期为 2026-10-14，公告落款为 2026-10-11，办法自 2026-12-01 起施行。办法依据《中华人民共和国政府信息公开条例》，规定该局在履行行政管理职能中制作或获取的政府信息如何公开，并由商用密码管理办公室承担日常工作。这是信息公开程序，不是密码算法、检测规范或迁移时间表。",
+    "source": "国家密码管理局",
+    "date": "2026-10-14",
+    "category": "政策",
+    "url": "https://oscca.gov.cn/sca/xwdt/2026-10/14/content_1061351.shtml"
+  },
+  {
+    "title": "Some thoughts about Anthropic’s new cryptanalysis results",
+    "summary": "Matthew Green 在自己的博客于 2026-07-29 评论 Anthropic 前一天公布的两项结果；已打开的正文没有写他所在学校。关于 HAWK，他写道这不是已部署标准，而是仍在评估的后量子签名候选；攻击仍然是指数时间，但大约把安全位数减半，靠加倍密钥尺寸才能补回，而这会削弱该方案相对其他候选的效率优势；演示代码能在作者提供的削弱挑战实例上、数小时内恢复密钥，并不等于攻破拟议的部署参数。攻击没有转到基于不同困难问题的 Falcon。关于 AES，他认为这是对 7 轮 AES 的小幅改进；完整 AES 依密钥长度有 10、12 或 14 轮，AES-128 为 10 轮是 Anthropic 前一天文章的说法。攻击需要 2 的 105 次方个选择明文和 2 的 89 次方次运算，不具现实可操作性。他另外强调，模型给出的看似新的结果不等于结果为真，可机器检查的证明或可运行的攻击才容易核验。",
+    "source": "Matthew Green，A Few Thoughts on Cryptographic Engineering",
+    "date": "2026-07-29",
+    "category": "AI安全",
+    "url": "https://blog.cryptographyengineering.com/2026/07/29/some-notes-about-anthropics-new-results/"
+  },
+  {
+    "title": "Discovering cryptographic weaknesses with Claude",
+    "summary": "Anthropic 于 2026-07-28 报告，Claude Mythos Preview 得到两项密码分析结果，并称二者都不影响现有生产系统。第一项针对后量子签名候选 HAWK：利用格中此前未用上的非平凡自同构，把有效密钥强度大约减半，并写有效密钥尺寸需要加倍才能维持原有安全水平；这与下面的具体例子不是同一个算术。文中举例，HAWK-256 的完整密钥恢复预期代价从 2 的 64 次方降到可演示的 2 的 38 次方，更大参数仍然不实用，攻击也不推广到其他 NIST 后量子签名或一般格密码。发现过程约 60 小时，API 费用约 10 万美元，2026 年 6 月已告知 HAWK 作者。第二项把 7 轮 AES（完整 AES-128 为 10 轮）上的中间相遇攻击相对先前工作加速约 200 到 800 倍。先前工作假设攻击者能取得 2 的 105 次方个选择明文，该攻击不能攻破完整 AES。同一页还写了减轮的后续结果，包括可在普通台式机上跑通的 13 轮 LEA 密钥恢复，以及 6 轮 Serpent-128；页文写这些不影响完整轮数的算法，具体数据量本次不另引。论文与演示代码分别放在 Anthropic 文档页和 cryptography-research-demo 仓库。",
+    "source": "Anthropic",
+    "date": "2026-07-28",
+    "category": "AI安全",
+    "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+  },
+  {
+    "title": "Nine Candidates Advance to the Third Round of the Additional Digital Signatures for the PQC Standardization Process",
+    "summary": "NIST 于 2026-05-14 宣布，附加后量子数字签名经过 18 个月评估后，FAEST、HAWK、MAYO、MQOM、QR-UOV、SDitH、SNOVA、SQIsign、UOV 九个算法进入第三轮，评估细节见 NIST IR 8610，第三轮预计约两年，并计划在 2027 年春末或夏初举行第七届 NIST 后量子密码标准化会议。页文写的是经过 18 个月评估，没有字面写明这 18 个月只属于第二轮。同一页面在 2026-07-29 更新了一则脚注：HAWK 开发团队在 Anthropic 宣布其模型发现 HAWK 的数学弱点之后，于 2026-07-29 撤回该算法。因此页面上的九个名字是 5 月 14 日的名单，HAWK 随后退出。",
+    "source": "NIST",
+    "date": "2026-05-14",
+    "category": "后量子",
+    "url": "https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc"
+  },
+  {
+    "title": "Cloudflare targets 2029 for full post-quantum security",
+    "summary": "Cloudflare 于 2026-04-07 把自身完整后量子安全的目标提前到 2029 年，范围包括认证，而不只是抵御“先收割、后解密”的密钥交换。文章写，当时超过 65% 抵达 Cloudflare 的人类流量已经使用后量子加密，认证仍待升级。文中把时间表提前归因于两项外部进展。对照已打开的原文，Cloudflare 对这两项的转述需要改写：Google 2026-03-31 的帖公布了更低的椭圆曲线离散对数资源估计，零知识证明用来不公开底层电路，而不是只交一份证明、不给估计；本条不转抄该帖里的量子比特和门数。Oratomic 的 arXiv:2603.28627 标题是少至 1 万个可重构原子量子比特；论文摘要把 P-256 离散对数的“数天”写在 2.6 万物理量子比特上，正文考察的结构大约从 1 万到 2.6 万。这是理论资源估计，不是已建成的机器。文章建议优先更换长期密钥，举例包括根证书、API 认证密钥和代码签名证书；能关闭的量子脆弱算法路径要关，网页等场景文中另列 PQ HSTS 和证书透明度。",
+    "source": "Cloudflare Blog",
+    "date": "2026-04-07",
+    "category": "后量子",
+    "url": "https://blog.cloudflare.com/post-quantum-roadmap/"
+  }
+]
